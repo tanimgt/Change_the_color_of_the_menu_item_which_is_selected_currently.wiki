@@ -1,0 +1,29 @@
+HTML:
+
+ <div id="menuDiv">
+        <ul>
+               <li><a href="/site/index">Home</a></li>
+               <li><a href="/site/gallery">Gallery</a></li>
+        </ul>
+</div>
+
+
+CSS:
+
+        #menuDiv ul li a.active{
+              color: yellow;
+        }
+
+javascript:
+
+  $(function (){
+      var phpPath="<?php echo $_SERVER['REQUEST_URI'] ?>";
+      $('#menuDiv ul li a').each(function(){
+          var url = $(this).attr('href');
+          if(url == phpPath){
+              $(this).addClass('active');
+          };
+       });
+  });
+
+
